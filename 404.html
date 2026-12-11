@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tavi</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #FFFEF8; color: #143842;
+         max-width: 32rem; margin: 0 auto; padding: 2rem 1.5rem; line-height: 1.5; }
+  h1 { color: #005D57; }
+  .code { font: 700 2rem ui-monospace, Menlo, monospace; letter-spacing: 0.15em;
+          background: #DEF3E9; border-radius: 14px; padding: 0.5rem 1rem; display: inline-block; }
+</style>
+</head>
+<body>
+<main id="invite" hidden>
+  <h1>You're invited to Tavi</h1>
+  <p>A friend wants to explore the world with you.</p>
+  <p>If Tavi is on this iPhone, opening this link opens Tavi. Otherwise, open Tavi,
+     tap the Pacific Ocean to open Friends, choose <b>Paste an invite link</b> and enter:</p>
+  <p class="code" id="code"></p>
+  <p>The invite works for 7 days.</p>
+</main>
+<main id="missing">
+  <h1>Page not found</h1>
+  <p>There is nothing here. <a href="/tavi/support.html">Tavi support</a></p>
+</main>
+<script>
+  // /tavi/f/<code>: show the code only if it has the exact invite format.
+  var m = /^\/tavi\/f\/([23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{8})\/?$/i.exec(location.pathname);
+  if (m) {
+    document.getElementById('code').textContent = m[1].toUpperCase();
+    document.getElementById('invite').hidden = false;
+    document.getElementById('missing').hidden = true;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6T7TAUG6TN.com.nicksonho.tavi"],
+        "components": [
+          { "/": "/tavi/f/*", "comment": "Friends invite links" }
+        ]
+      }
+    ]
+  }
+}
